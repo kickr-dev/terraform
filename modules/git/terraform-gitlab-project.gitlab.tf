@@ -16,10 +16,10 @@ module "gitlab_project_terraform-gitlab-project" {
   container_registry_access_level = "disabled"
   environments_access_level       = "disabled"
   feature_flags_access_level      = "disabled"
-  infrastructure_access_level     = "disabled"
   model_experiments_access_level  = "disabled"
   model_registry_access_level     = "disabled"
   monitor_access_level            = "disabled"
+  packages_enabled                = true
   pages_access_level              = "disabled"
   requirements_access_level       = "disabled"
   snippets_access_level           = "disabled"

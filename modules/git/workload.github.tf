@@ -4,10 +4,11 @@ module "github_repository_workload" {
   # tflint-ignore: terraform_module_pinned_source
   source = "git::https://gitlab.com/kickr-dev/terraform-github-repository.git?ref=main"
 
-  description = "Helm library chart for rendering workloads and their related Kubernetes resources from values"
-  name        = "workload"
-  plan        = local.github_plan
-  visibility  = "public"
+  description  = "Helm library chart for rendering workloads and their related Kubernetes resources from values"
+  homepage_url = "https://artifacthub.io/packages/helm/kickr-workload/workload"
+  name         = "workload"
+  plan         = local.github_plan
+  visibility   = "public"
 
   default_branch     = "main"
   protected_branches = [{ name = "main" }]

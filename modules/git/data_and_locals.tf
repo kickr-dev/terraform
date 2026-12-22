@@ -14,10 +14,10 @@ locals {
   commit_message_regex = "^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\(.+\\))?(!)?:\\s.+"
 
   descriptions = {
-    kickr    = "Kickr token to create branches and pull requests for kickr layout maintainance purposes"
+    kickr    = "Kickr token to create branches and pull requests for kickr layout maintenance purposes"
     plumber  = "Plumber token to analyze CICD configuration and ensure Supply Chain is secure"
     release  = "Release token to create releases on GitLab, push commit(s) for version files and comment on issues and pull requests"
-    renovate = "Renovate token to create branches and pull requests for versions maintainance purposes"
+    renovate = "Renovate token to create branches and pull requests for versions maintenance purposes"
   }
 
   schedulers = {

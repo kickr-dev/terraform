@@ -1,7 +1,7 @@
 resource "github_organization_settings" "kickr-dev" {
   name        = "Kickr"
   blog        = "https://kickr.dev"
-  description = "Kickr organization. Implement your own project kickstarter or use our own CLI."
+  description = "Tools to kickstart projects and keep their layout up to date, with a CLI and a Go engine to build your own. Developed on https://gitlab.com/kickr-dev"
   email       = "${local.secrets.git.support_user}@${local.domain}"
 
   billing_email = "${local.secrets.git.billing_user}@${local.domain}"

@@ -1,0 +1,44 @@
+module "gitlab_project_copier-template" {
+  # tflint-ignore: terraform_module_pinned_source
+  source = "git::https://gitlab.com/kickr-dev/terraform-gitlab-project.git?ref=main"
+
+  avatar           = "${path.module}/avatars/copier.png"
+  description      = "Copier template to kickstart projects and keep their layout up to date"
+  name             = "copier-template"
+  namespace_id     = gitlab_group.kickr-dev.id
+  tier             = local.gitlab_tier
+  visibility_level = "public"
+
+  default_branch     = "main"
+  protected_branches = ["main"]
+
+  analytics_access_level          = "disabled"
+  container_registry_access_level = "disabled"
+  environments_access_level       = "disabled"
+  feature_flags_access_level      = "disabled"
+  infrastructure_access_level     = "disabled"
+  model_experiments_access_level  = "disabled"
+  model_registry_access_level     = "disabled"
+  monitor_access_level            = "disabled"
+  pages_access_level              = "disabled"
+  requirements_access_level       = "disabled"
+  snippets_access_level           = "disabled"
+  wiki_access_level               = "disabled"
+}
+
+# resource "gitlab_project_integration_github" "copier-template" {
+#   project = module.gitlab_project_copier-template.id
+
+#   token          = sensitive(local.secrets.git.github_mirror_token)
+#   repository_url = module.github_repository_copier-template.http_clone_url
+# }
+
+# resource "gitlab_project_push_mirror" "copier-template" {
+#   project = module.gitlab_project_copier-template.id
+
+#   auth_method             = "password"
+#   enabled                 = true
+#   keep_divergent_refs     = false
+#   only_protected_branches = true
+#   url                     = sensitive("https://mirror:${local.secrets.git.github_mirror_token}@${trimprefix(module.github_repository_copier-template.http_clone_url, "https://")}")
+# }

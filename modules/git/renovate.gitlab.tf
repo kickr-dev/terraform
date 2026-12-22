@@ -3,7 +3,7 @@ module "gitlab_project_renovate" {
   source = "git::https://gitlab.com/kickr-dev/terraform-gitlab-project.git?ref=main"
 
   avatar           = "${path.module}/avatars/renovate.png"
-  description      = "Renovate repository with shared kickr configurations and sheduled maintainance"
+  description      = "Renovate repository with shared kickr configurations and scheduled maintenance"
   name             = "renovate"
   namespace_id     = gitlab_group.kickr-dev.id
   tier             = local.gitlab_tier
@@ -38,7 +38,7 @@ module "gitlab_project_renovate" {
     {
       active      = local.schedulers.renovate.active
       cron        = local.schedulers.renovate.schedule
-      description = "Scheduled pipeline for Renovate maintainance"
+      description = "Scheduled pipeline for Renovate maintenance"
       name        = "renovate"
       ref         = "refs/heads/main"
       timezone    = local.schedulers.renovate.timezone

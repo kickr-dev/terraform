@@ -1,7 +1,7 @@
 resource "gitlab_group" "kickr-dev" {
   name        = "kickr-dev"
   path        = "kickr-dev"
-  description = "All projects sync'ed with https://github.com/kickr-dev"
+  description = "Tools to kickstart projects and keep their layout up to date, with a CLI, a Go engine and a Copier template. Mirrored on https://github.com/kickr-dev"
 
   default_branch = "main"
   emails_enabled = false
@@ -164,7 +164,7 @@ resource "gitlab_group_service_account_access_token" "access_tokens" {
     }
     release = {
       user_id = gitlab_group_service_account.service_accounts["release"].service_account_id
-      name    = "kickr-renovate[bot]"
+      name    = "kickr-release[bot]"
       scopes  = ["api", "self_rotate", "write_repository"]
     }
     renovate = {

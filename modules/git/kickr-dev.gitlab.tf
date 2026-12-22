@@ -1,7 +1,7 @@
 resource "gitlab_group" "kickr-dev" {
   name        = "kickr-dev"
   path        = "kickr-dev"
-  description = "Tools to kickstart projects and keep their layout up to date, with a CLI, a Go engine and a Copier template. Mirrored on https://github.com/kickr-dev"
+  description = "Tools to kickstart projects and keep their layout up to date. Mirrored on https://github.com/kickr-dev"
 
   default_branch = "main"
   emails_enabled = false
